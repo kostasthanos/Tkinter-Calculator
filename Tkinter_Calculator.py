@@ -5,6 +5,8 @@
 #   Mathematician, MSc #
 #======================#
 
+# forked just for educational purpose no changes made 
+
 # Import packages
 from tkinter import *
 import math
