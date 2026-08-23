@@ -11,6 +11,7 @@
 # Import packages
 from tkinter import *
 import math
+from sympy import partition
 '''
 Functions
 '''
@@ -195,6 +196,32 @@ def fibonacci():
         text_input.set("ERROR")
         calc_operator = ""
 
+def tribo(n):
+    if n == 0:
+        return 0
+
+    tribs = {0: 0, 1: 1, 2: 1}
+
+    if n > 0:
+        for i in range(3, n + 1):
+            tribs[i] = tribs[i - 1] + tribs[i - 2] + tribs[i - 3]
+        return tribs[n]
+    else:
+        for i in range(-1, n - 1, -1):
+            tribs[i] = tribs[i + 3] - tribs[i + 2] - tribs[i + 1]
+        return tribs[n]
+
+def tribonacci():
+    global calc_operator
+    try:
+        value = round(float(text_input.get()))
+        result = str(tribo(value))
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
 # Function for error function button
 def erfunc():
     global calc_operator
@@ -235,6 +262,73 @@ def lgamma_func():
     except Exception:
         text_input.set("ERROR")
         calc_operator = ""
+
+def part():
+    global calc_operator
+    try:
+        value = int(round(float(text_input.get()), 0))
+        result = str(partition(value))
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def lazycat():
+    global calc_operator
+    try:
+        value = int(round(float(text_input.get()), 0))
+        result = str((value**2 + value + 2) / 2)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def cake():
+    global calc_operator
+    try:
+        value = int(round(float(text_input.get()), 0))
+        result = str((value**3 + 5*value + 6) / 6)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def triangular():
+    global calc_operator
+    try:
+        value = int(round(float(text_input.get()), 0))
+        result = str((value**2 + value) / 2)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def pyramid():
+    global calc_operator
+    try:
+        value = int(round(float(text_input.get()), 0))
+        result = str(((value**3)*2 + (value**2)*3 + value) / 6)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def star():
+    global calc_operator
+    try:
+        value = int(round(float(text_input.get()), 0))
+        result = str((value**2)*6 - value*6 + 1)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
 
 # e^x function
 def expfunc():
@@ -506,6 +600,54 @@ def ptokfunc():
         text_input.set("ERROR")
         calc_operator = ""
 
+# Kg to oz
+def ktoozfunc():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value*35.2739619)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+# oz to Kg
+def oztokfunc():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value/35.2739619)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+# Pounds to oz
+def ptoozfunc():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value*16)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+# oz to Pounds
+def oztopfunc():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value/16)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
 # ml to oz
 def ozfunc():
     global calc_operator
@@ -548,6 +690,151 @@ def j2cfunc():
     try:
         value = float(text_input.get())
         result = str(value/4.184)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+# lbmol to mol
+def mol():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value/453.59237)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+# mol to lbmol
+def lbmol():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value*453.59237)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def in2cm():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value*2.54)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def cm2in():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value/2.54)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def kn2kmh():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value*1.852)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def kmh2kn():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value/1.852)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def mile2m():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value*1609.344)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def m2mile():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value/1609.344)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def yard2m():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value*0.9144)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def m2yard():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value/0.9144)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def yard2mile():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value/1760)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def mile2yard():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(value*1760)
+        text_input.set(result)
+        calc_operator = result
+    except Exception:
+        text_input.set("ERROR")
+        calc_operator = ""
+
+def ph():
+    global calc_operator
+    try:
+        value = float(text_input.get())
+        result = str(math.log10(1/value))
         text_input.set(result)
         calc_operator = result
     except Exception:
@@ -728,114 +1015,218 @@ superg_value = Button(tk_calc, button_params, text='ψ',
 # Fibonacci function
 fib = Button(tk_calc, button_params_main, text='fibo', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
                command=fibonacci).grid(row=6, column=0, sticky="nsew")
+
+# Tribonacci function
+trib = Button(tk_calc, button_params_main, text='tribo', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
+               command=tribonacci).grid(row=6, column=1, sticky="nsew")
+
 # Error function
 erf = Button(tk_calc, button_params_main, text='erf', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
-               command=erfunc).grid(row=6, column=1, sticky="nsew")
+               command=erfunc).grid(row=6, column=2, sticky="nsew")
 # Calculate the function e^x
-ex = Button(tk_calc, button_params, text='e^x', fg= '#BBB', bg= '#3C3636', command=expfunc).grid(row=6, column=2, sticky="nsew")
+ex = Button(tk_calc, button_params, text='e^x', fg= '#BBB', bg= '#3C3636', command=expfunc).grid(row=6, column=3, sticky="nsew")
 # Gamma function
 gam = Button(tk_calc, button_params_main, text='gamma', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
-               command=gamma_func).grid(row=6, column=3, sticky="nsew")
+               command=gamma_func).grid(row=6, column=4, sticky="nsew")
 # ln Gamma function
 lgam = Button(tk_calc, button_params_main, text='lngamma', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
-               command=lgamma_func).grid(row=6, column=4, sticky="nsew")
+               command=lgamma_func).grid(row=6, column=5, sticky="nsew")
+# Partition function
+part_value = Button(tk_calc, button_params_main, text='partition', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
+               command=part).grid(row=6, column=6, sticky="nsew")
+
+# Lazy caterer's sequence
+lazycat_value = Button(tk_calc, button_params_main, text='lazycat', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
+               command=lazycat).grid(row=6, column=7, sticky="nsew")
+
+# Cake numbers sequence
+cake_value = Button(tk_calc, button_params_main, text='cake', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
+               command=cake).grid(row=6, column=8, sticky="nsew")
+
+# Triangular numbers sequence
+triangular_value = Button(tk_calc, button_params_main, text='triangular', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
+               command=triangular).grid(row=6, column=9, sticky="nsew")
+
+#--7th row--
+# Square pyramid numbers sequeence
+pyramid_value = Button(tk_calc, button_params_main, text='pyramid', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
+               command=pyramid).grid(row=7, column=0, sticky="nsew")
+
+# Star numbers sequence
+star_value = Button(tk_calc, button_params_main, text='star', fg= '#BBB', bg= '#3C3636', font=('sans-serif', 10, 'bold'),
+               command=star).grid(row=7, column=1, sticky="nsew")
+
 # Hyperbolic sine of an angle in degrees
 sineh = Button(tk_calc, button_params, text='sinh', fg= '#BBB', bg= '#3C3636',
-             command=trig_sinh).grid(row=6, column=5, sticky="nsew")
+             command=trig_sinh).grid(row=7, column=2, sticky="nsew")
 # Hyperbolic cosine of an angle in degrees
 cosineh = Button(tk_calc, button_params, text='cosh', fg= '#BBB', bg= '#3C3636',
-             command=trig_cosh).grid(row=6, column=6, sticky="nsew")
+             command=trig_cosh).grid(row=7, column=3, sticky="nsew")
 # Hyperbolic tangent of an angle in degrees
 tangenth = Button(tk_calc, button_params, text='tanh', fg= '#BBB', bg= '#3C3636',
-             command=trig_tanh).grid(row=6, column=7, sticky="nsew")
+             command=trig_tanh).grid(row=7, column=4, sticky="nsew")
 
 # Hyperbolic tangent of an angle in degrees
 degs = Button(tk_calc, button_params, text='deg', fg= '#BBB', bg= '#3C3636',
-             command=degfunc).grid(row=6, column=8, sticky="nsew")
+             command=degfunc).grid(row=7, column=5, sticky="nsew")
 
 # Hyperbolic tangent of an angle in degrees
 rads = Button(tk_calc, button_params, text='rad', fg= '#BBB', bg= '#3C3636',
-             command=radfunc).grid(row=6, column=9, sticky="nsew")
-
-#--7th row--
-
+             command=radfunc).grid(row=7, column=6, sticky="nsew")
 # Celsius to Fahrenheit
 c2f_value = Button(tk_calc, button_params, text='C2F',
-                   command=ctoffunc).grid(row=7, column=0, sticky="nsew")
+                   command=ctoffunc).grid(row=7, column=7, sticky="nsew")
 # Celsius to Kelvin
 c2k_value = Button(tk_calc, button_params, text='C2K',
-                   command=ctokfunc).grid(row=7, column=1, sticky="nsew")
+                   command=ctokfunc).grid(row=7, column=8, sticky="nsew")
 # Fahrenheit to Celsius
 f2c_value = Button(tk_calc, button_params, text='F2C',
-                   command=ftocfunc).grid(row=7, column=2, sticky="nsew")
+                   command=ftocfunc).grid(row=7, column=9, sticky="nsew")
+
+#--8th row--
 # Fahrenheit to Kelvin
 f2k_value = Button(tk_calc, button_params, text='F2K',
-                   command=ftokfunc).grid(row=7, column=3, sticky="nsew")
+                   command=ftokfunc).grid(row=8, column=0, sticky="nsew")
 # Kelvin to Celsius
 k2c_value = Button(tk_calc, button_params, text='K2C',
-                   command=ktocfunc).grid(row=7, column=4, sticky="nsew")
+                   command=ktocfunc).grid(row=8, column=1, sticky="nsew")
 # Kelvin to Fahrenheit
 k2f_value = Button(tk_calc, button_params, text='K2F',
-                   command=ktoffunc).grid(row=7, column=5, sticky="nsew")
+                   command=ktoffunc).grid(row=8, column=2, sticky="nsew")
 # Meter to Feet
 m2f_value = Button(tk_calc, button_params, text='M2F',
-                   command=mtoffunc).grid(row=7, column=6, sticky="nsew")
+                   command=mtoffunc).grid(row=8, column=3, sticky="nsew")
 # Feet to Meter
 f2m_value = Button(tk_calc, button_params, text='F2M',
-                   command=ftomfunc).grid(row=7, column=7, sticky="nsew")
+                   command=ftomfunc).grid(row=8, column=4, sticky="nsew")
 # Kg to Pounds
 k2p_value = Button(tk_calc, button_params, text='K2P',
-                   command=ktopfunc).grid(row=7, column=8, sticky="nsew")
-p2k_value = Button(tk_calc, button_params, text='P2K',
-                   command=ptokfunc).grid(row=7, column=9, sticky="nsew")
-#--8th row--
+                   command=ktopfunc).grid(row=8, column=5, sticky="nsew")
 # Pounds to Kg
-# ml to oz
-oz_value = Button(tk_calc, button_params, text='oz',
-                   command=ozfunc).grid(row=8, column=0, sticky="nsew")
-# oz to ml
-ml_value = Button(tk_calc, button_params, text='ml',
-                   command=mlfunc).grid(row=8, column=1, sticky="nsew")
-# Gas constant
-rsi_value = Button(tk_calc, button_params, text='R(SI)',
-                   command=lambda:button_click(str(8.31446261815324))).grid(row=8, column=2, sticky="nsew")
-rcal_value = Button(tk_calc, button_params, text='R(cal)',
-                   command=lambda:button_click(str(1.98720425864083))).grid(row=8, column=3, sticky="nsew")
-rlatm_value = Button(tk_calc, button_params, text='R(L*atm)',
-                   command=lambda:button_click(str(0.082057366080960))).grid(row=8, column=4, sticky="nsew")
-rlbar_value = Button(tk_calc, button_params, text='R(L*bar)',
-                   command=lambda:button_click(str(0.0831446261815324))).grid(row=8, column=5, sticky="nsew")
-rltorr_value = Button(tk_calc, button_params, text='R(L*torr)',
-                   command=lambda:button_click(str(554.984319180))).grid(row=8, column=6, sticky="nsew")
-rm3atm_value = Button(tk_calc, button_params, text='R(m³·atm)',
-                   command=lambda:button_click(str(0.0000820573660809596))).grid(row=8, column=7, sticky="nsew")
-rm3bar_value = Button(tk_calc, button_params, text='R(m³·bar)',
-                   command=lambda:button_click(str(0.0000831446261815324))).grid(row=8, column=8, sticky="nsew")
-rm3torr_value = Button(tk_calc, button_params, text='R(m³·torr)',
-                   command=lambda:button_click(str(0.062363598418483226))).grid(row=8, column=9, sticky="nsew")
+p2k_value = Button(tk_calc, button_params, text='P2K',
+                   command=ptokfunc).grid(row=8, column=6, sticky="nsew")
+
+# Kg to oz
+k2o_value = Button(tk_calc, button_params, text='K2O',
+                   command=ktoozfunc).grid(row=8, column=7, sticky="nsew")
+
+# oz to Kg
+o2k_value = Button(tk_calc, button_params, text='O2K',
+                   command=oztokfunc).grid(row=8, column=8, sticky="nsew")
+
+# Pounds to oz
+p2o_value = Button(tk_calc, button_params, text='P2O',
+                   command=ptoozfunc).grid(row=8, column=9, sticky="nsew")
 
 #--9th row--
+# oz to Pounds
+o2p_value = Button(tk_calc, button_params, text='O2P',
+                   command=oztopfunc).grid(row=9, column=0, sticky="nsew")
+
+# ml to oz
+floz_value = Button(tk_calc, button_params, text='fl oz',
+                   command=ozfunc).grid(row=9, column=1, sticky="nsew")
+# oz to ml
+ml_value = Button(tk_calc, button_params, text='ml',
+                   command=mlfunc).grid(row=9, column=2, sticky="nsew")
+# Gas constant
+rsi_value = Button(tk_calc, button_params, text='R(SI)',
+                   command=lambda:button_click(str(8.31446261815324))).grid(row=9, column=3, sticky="nsew")
+rcal_value = Button(tk_calc, button_params, text='R(cal)',
+                   command=lambda:button_click(str(1.98720425864083))).grid(row=9, column=4, sticky="nsew")
+rlatm_value = Button(tk_calc, button_params, text='R(L*atm)',
+                   command=lambda:button_click(str(0.082057366080960))).grid(row=9, column=5, sticky="nsew")
+
+#--9th row--
+rlbar_value = Button(tk_calc, button_params, text='R(L*bar)',
+                   command=lambda:button_click(str(0.0831446261815324))).grid(row=9, column=6, sticky="nsew")
+rltorr_value = Button(tk_calc, button_params, text='R(L*torr)',
+                   command=lambda:button_click(str(554.984319180))).grid(row=9, column=7, sticky="nsew")
+rm3atm_value = Button(tk_calc, button_params, text='R(m³·atm)',
+                   command=lambda:button_click(str(0.0000820573660809596))).grid(row=9, column=8, sticky="nsew")
+rm3bar_value = Button(tk_calc, button_params, text='R(m³·bar)',
+                   command=lambda:button_click(str(0.0000831446261815324))).grid(row=9, column=9, sticky="nsew")
+
+#--10th row--
+rm3torr_value = Button(tk_calc, button_params, text='R(m³·torr)',
+                   command=lambda:button_click(str(0.062363598418483226))).grid(row=10, column=0, sticky="nsew")
 rerg_value = Button(tk_calc, button_params, text='R(erg)',
-                   command=lambda:button_click(str(0.000000831446261815324))).grid(row=9, column=0, sticky="nsew")
+                   command=lambda:button_click(str(0.000000831446261815324))).grid(row=10, column=1, sticky="nsew")
+
 # Speed of light in a vacuum
 c_value = Button(tk_calc, button_params, text='C',
-                   command=lambda:button_click(str(299792458))).grid(row=9, column=1, sticky="nsew")
+                   command=lambda:button_click(str(299792458))).grid(row=10, column=2, sticky="nsew")
+
 # 1 second definition as the duration of 9192631770 periods with transitions between the two hyperfine levels of the ground state of the caesium-133 atom
 dtcs_value = Button(tk_calc, button_params, text='ΔtCs',
-                   command=lambda:button_click(str(9192631770))).grid(row=9, column=2, sticky="nsew")
+                   command=lambda:button_click(str(9192631770))).grid(row=10, column=3, sticky="nsew")
+
 # Faraday constant
 fara_value = Button(tk_calc, button_params, text='F',
-                   command=lambda:button_click(str(96485.3321233100184))).grid(row=9, column=3, sticky="nsew")
+                   command=lambda:button_click(str(96485.3321233100184))).grid(row=10, column=4, sticky="nsew")
+
 # Standard acceleration of gravity
 gas_value = Button(tk_calc, button_params, text='g(m/s²)',
-                   command=lambda:button_click(str(9.80665))).grid(row=9, column=4, sticky="nsew")
+                   command=lambda:button_click(str(9.80665))).grid(row=10, column=5, sticky="nsew")
+
+#--10th row--
 # von Klitzing constant
 vonkli_value = Button(tk_calc, button_params, text='Rₖ',
-                   command=lambda:button_click(str(25812.80745))).grid(row=9, column=5, sticky="nsew")
+                   command=lambda:button_click(str(25812.80745))).grid(row=10, column=6, sticky="nsew")
 # Calories to Joule conversion
 c2j_value = Button(tk_calc, button_params, text='cal2joule',
-                   command=c2jfunc).grid(row=9, column=6, columnspan=2, sticky="nsew")
+                   command=c2jfunc).grid(row=10, column=7, sticky="nsew")
 # Joule to Calories conversion
 j2c_value = Button(tk_calc, button_params, text='joule2cal',
-                   command=j2cfunc).grid(row=9, column=8, columnspan=2, sticky="nsew")
+                   command=j2cfunc).grid(row=10, column=8, sticky="nsew")
+
+m2lb_value = Button(tk_calc, button_params, text='mol',
+                   command=mol).grid(row=10, column=9, sticky="nsew")
+
+#--11th row--
+lb2m_value = Button(tk_calc, button_params, text='lbmol',
+                   command=lbmol).grid(row=11, column=0, sticky="nsew")
+
+in2cm_value = Button(tk_calc, button_params, text='in2cm',
+                   command=in2cm).grid(row=11, column=1, sticky="nsew")
+
+cm2in_value = Button(tk_calc, button_params, text='cm2in',
+                   command=cm2in).grid(row=11, column=2, sticky="nsew")
+
+kn2kmh_value = Button(tk_calc, button_params, text='kn2km/h',
+                   command=kn2kmh).grid(row=11, column=3, sticky="nsew")
+
+kmh2kn_value = Button(tk_calc, button_params, text='km/h2kn',
+                   command=kmh2kn).grid(row=11, column=4, sticky="nsew")
+
+mile2m_value = Button(tk_calc, button_params, text='mile2m',
+                   command=mile2m).grid(row=11, column=5, sticky="nsew")
+
+m2mile_value = Button(tk_calc, button_params, text='m2mile',
+                   command=m2mile).grid(row=11, column=6, sticky="nsew")
+
+yard2m_value = Button(tk_calc, button_params, text='yard2m',
+                   command=yard2m).grid(row=11, column=7, sticky="nsew")
+
+m2yard_value = Button(tk_calc, button_params, text='m2yard',
+                   command=m2yard).grid(row=11, column=8, sticky="nsew")
+
+ph_value = Button(tk_calc, button_params, text='pH/pOH',
+                   command=ph).grid(row=11, column=9, sticky="nsew")
+
+
+#--12th row--
+yard2mile_value = Button(tk_calc, button_params, text='yard2mile',
+                   command=yard2mile).grid(row=12, column=0, sticky="nsew")
+mile2yard_value = Button(tk_calc, button_params, text='mile2yard',
+                   command=mile2yard).grid(row=12, column=1, sticky="nsew")
+about = Button(tk_calc, button_params, text='Authors',
+                   command=lambda:button_click("(c) 2026 Olga Tsiouri & Konstantinos Thanos")).grid(row=12, column=2, columnspan=2, sticky="nsew")
+
+olga = Button(tk_calc, button_params, text="Olga's website",
+                   command=lambda:button_click("https://linktr.ee/otsiouri")).grid(row=12, column=4, columnspan=3, sticky="nsew")
+
+kostas = Button(tk_calc, button_params, text="Kostas's website",
+                   command=lambda:button_click("https://kostasthanos.com/")).grid(row=12, column=7, columnspan=3, sticky="nsew")
+
 tk_calc.mainloop()
